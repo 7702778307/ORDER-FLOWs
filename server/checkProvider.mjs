@@ -14,6 +14,9 @@ import { encodeSeries } from './marketFile.mjs';
 import { createProvider } from './providers/index.mjs';
 import { filterLiveExpiries, getLatestTradingSessionDate } from '../src/lib/marketSession.ts';
 
+// Settings from .env (git ignores it); variables already set in the shell win.
+try { process.loadEnvFile(); } catch { /* no .env: defaults and the shell's variables */ }
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const universe = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/underlyings.json'), 'utf8')).underlyings;
 const asked = process.argv.slice(2).map(s => s.toUpperCase());
