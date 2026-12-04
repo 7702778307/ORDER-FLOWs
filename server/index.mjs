@@ -33,6 +33,9 @@ import { encodeSeries, marketFile } from './marketFile.mjs';
 import { createProvider } from './providers/index.mjs';
 import { filterLiveExpiries, getLatestTradingSessionDate, isMarketSessionTime, marketParts } from '../src/lib/marketSession.ts';
 
+// Settings from .env (git ignores it); variables already set in the shell win.
+try { process.loadEnvFile(); } catch { /* no .env: defaults and the shell's variables */ }
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = Number(process.env.PORT) || 8787;
 const HOST = process.env.HOST || '127.0.0.1';
