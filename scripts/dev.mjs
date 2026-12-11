@@ -1,10 +1,10 @@
 /** `npm run dev`: the API (server/index.mjs) and Vite together; Vite proxies data to the API. */
 import { spawn } from 'node:child_process';
 
-const run = (cmd, args) => spawn(cmd, args, { stdio: 'inherit', shell: process.platform === 'win32' });
+const run = (cmd, args) => spawn(cmd, args, { stdio: 'inherit' });
 // `npm run dev:recorded` replays a recorded real session instead of the demo market.
 const api = run(process.execPath, ['server/index.mjs', ...process.argv.slice(2)]);
-const web = run(process.platform === 'win32' ? 'npx.cmd' : 'npx', ['vite']);
+const web = run(process.execPath, ['node_modules/vite/bin/vite.js']);
 const stop = () => { api.kill(); web.kill(); process.exit(); };
 process.on('SIGINT', stop);
 process.on('SIGTERM', stop);
